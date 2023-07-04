@@ -7,7 +7,7 @@ Käyttöönotto vaatii muutamien asetusten lisäämistä.
 
 * Laskuja varten täytyy lisätä ilmoituspohja, **ODUECLAIM**, joihin sisältö laitetaan finvoice-, print-, tai pdf-viestityypin pohjalle (muita tyyppejä on mm. Sähköposti, Tekstiviesti). finvoice-pohjaan määritellään Finvoice-sanoman sisältö ja pdf-pohjaan PDF-lasku HTML-muodossa. E-kirjeitä varten tehdään viestipohja ODUECLAIM-viestipohjaan print-pohjaan. ODUECLAIM-pohjaa muokkaamalla voidaan laskea osoitetietoja oikeaan kohtaan, tämä vaatii hieman html/css-tuntemusta. 
   * Viestipohjista on esimerkit saatavilla [Githubista](https://github.com/KohaSuomi/koha-plugin-overdue-tool/tree/22.xx/Koha/Plugin/Fi/KohaSuomi/OverdueTool/examples).
-  * [Viestipohjissa käytettävät tägit]() kootusti.
+  * [Viestipohjissa käytettävät tägit](https://github.com/KohaSuomi/koha-plugin-overdue-tool/wiki#viestipohjissa-k%C3%A4ytett%C3%A4v%C3%A4t-t%C3%A4git) kootusti.
 * **FINVOICE-sanomaa** varten käytetään ODUECLAIM-viestipohjassa finvoice-pohjaa/osiota.
 * **PDF-tulostusta** käytettäessä käytetään ODUECLAIM-viestipohjaa ja viestin sisältö laitetaan pdf-pohjaan/osioon. Muista tehdä tarvittaessa kaikki kieliversiot.
 * **E-kirjeenä** lähtevien laskujen sisältö laitetaan ODUECLAIM-viestipohjaan Tuloste-pohjaan/osioon. Pohjaan laitetaan vain varsinainen viestin sisältö, ei lähettäjän tai vastaanottajan yhteystietoja. Viestin aihe -kentästä otetaan kirjeen "otsikko", joka tulostuu oikeaan yläreunaan. Muista tehdä tarvittaessa kaikki kieliversiot. Jos kieliversioita ei ole määritetty, käytetään Oletus-kielen tietoja.
