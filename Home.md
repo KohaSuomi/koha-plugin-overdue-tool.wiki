@@ -7,7 +7,7 @@ Käyttöönotto vaatii muutamien asetusten lisäämistä.
 * Käyttöoikeudet: Laskuttajat tarvitsevat seuraavat käyttäjäoikeudet: Plugins->tool, updatecharges, edit_borrowers ja edit_items.
   * **HUOM!** Muista lisätä käyttäjä myös liitännäisen asetukseen "Sallitut käyttäjät" (Yleiset-asetukset)!
 
-### 2.1 Viestipohjat
+### 1.2 Viestipohjat
 
 Laskuja varten täytyy lisätä ilmoituspohja, ODUECLAIM, joihin sisältö laitetaan *finvoice-*, *print-*, tai *pdf*-viestityypin pohjalle (muita tyyppejä on mm. Sähköposti, Tekstiviesti). finvoice-pohjaan määritellään Finvoice-sanoman sisältö ja pdf-pohjaan PDF-lasku HTML-muodossa. E-kirjeitä varten tehdään viestipohja ODUECLAIM-viestipohjaan print-pohjaan. ODUECLAIM-pohjaa muokkaamalla voidaan laskea osoitetietoja oikeaan kohtaan, tämä vaatii hieman html/css-tuntemusta.
 
@@ -21,7 +21,7 @@ Laskuja varten täytyy lisätä ilmoituspohja, ODUECLAIM, joihin sisältö laite
 * PDF-tulostusta käytettäessä käytetään ODUECLAIM-viestipohjaa ja viestin sisältö laitetaan pdf-pohjaan/osioon. Muista tehdä tarvittaessa kaikki kieliversiot. 
 * E-kirjeenä lähtevien laskujen sisältö laitetaan ODUECLAIM-viestipohjaan *Tuloste*-pohjaan/osioon. Pohjaan laitetaan vain varsinainen viestin sisältö, ei lähettäjän tai vastaanottajan yhteystietoja. Viestin aihe -kentästä otetaan kirjeen "otsikko", joka tulostuu oikeaan yläreunaan. Muista tehdä tarvittaessa kaikki kieliversiot. Jos kieliversioita ei ole määritetty, käytetään Oletus-kielen tietoja.
 
-#### 2.1.1 Viestipohjissa käytettävät tägit kootusti
+#### 1.2.1 Viestipohjissa käytettävät tägit kootusti
 
 Laskutuspohjissa voi käyttää seuraavia tägejä.
 
@@ -58,13 +58,13 @@ Korvaushinta: <<items.replacementprice>> €
 </item>
 ```
 
-### 2.2 Määritys myöhästymisilmoituksiin
+### 1.3 Määritys myöhästymisilmoituksiin
 
 Myöhästymisilmoituksiin tulee määritellä sarake laskuille. Tästä asetuksesta käytetään vain viivettä, jolla haetaan laskutettava materiaali. Jos kaikilla kirjastoilla on sama viive, voi tehdä vain oletussäännön. Viestipohjakin pitää valita, koska ilman sitä tallennus ei onnistu.
 
 ![](/assets/files/docs/Ohjeet/laskutustyokalu2.png)
 
-### 2.3 Työkalun määrittäminen
+### 1.4 Työkalun määrittäminen
 
 Laskutustyökalu löytyy Työkalut -> Työkaluliitännäiset.
 
@@ -124,7 +124,7 @@ Jos laskutusryhmän laskuihin halutaan lisätä **Laskutuslisä**, syötä summa
 **Muuta takaajakäsittely (asiakastyypit pilkulla eroteltuna)** -kohdassa voi määrittää ne asiakastyypit, joilla on ns. virkaholhoojia. Jos tähän laitetaan asiakastyyppi, virkaholhoojan tiedot tallennetaan finvoice-sanomassa eriin kohtaan kuin se tapahtuisi "normaalissa" takaajakäsittelyssä. Tämä mahdollistaa laskutusjärjestelmissä virkaholhoojan tietojen viennin eri kenttiin kuin normaalitakaajan.
 ![](/assets/files/docs/Ohjeet/laskutustyokalu16.png)
 
-### 3. Laskujen tekeminen
+### 1.5 Laskujen tekeminen
 
 Laskutustyökalu löytyy Työkaluista kohdasta Työkaluliitännäiset. Työkalu avautuu suoraan linkkiä klikkaamalla.
 
@@ -147,12 +147,12 @@ Ennen PDF:n tulostamista pääsee esikatselu-näkymään, missä näkee sivun as
 
 Lasku tallennetaan asiakkaan ilmoituksiin, jolloin siitä jää jälki järjestelmään. Finvoice-sanomat lähetetään eteenpäin ajastetusti, joten korjauksia voidaan tehdä ennen lähetystä.
 
-### 4. Laskutettujen palautus
+### 1.6. Laskutettujen palautus
 
 Kun asiakkaan kaikki laskutetut niteet palautetaan, poistuu asiakkaalta rajoite. Jos osaa laskutetuista niteistä ei palauteta, jää rajoite paikalleen. Niteille jää laskutettu-tila ja asiakkaan tietoihin tieto (viesti), että hänelle on lähettetty lasku. Nämä tiedot pitää poistaa manuaalisesti.
 
 
-## 5. Kehittäjien ohjeet
+## 2. Kehittäjien ohjeet
 * Asetustiedosto luodaan etc:n alle nimellä finvoice-config.yaml:
   * laskutusryhmännimi ja sen alle _kaikki_ siihen kuuluvat kirjastopisteet
   * host, käyttäjänimi, salasana ja hakemistopolku, johon laskut palvelutarjoajan päässä lähetetään
