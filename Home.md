@@ -124,7 +124,8 @@ Jos laskutusryhmän laskuihin halutaan lisätä **Laskutuslisä**, syötä summa
 **Muuta takaajakäsittely (asiakastyypit pilkulla eroteltuna)** -kohdassa voi määrittää ne asiakastyypit, joilla on ns. virkaholhoojia. Jos tähän laitetaan asiakastyyppi, virkaholhoojan tiedot tallennetaan finvoice-sanomassa eriin kohtaan kuin se tapahtuisi "normaalissa" takaajakäsittelyssä. Tämä mahdollistaa laskutusjärjestelmissä virkaholhoojan tietojen viennin eri kenttiin kuin normaalitakaajan.
 ![](/assets/files/docs/Ohjeet/laskutustyokalu16.png)
 
-### 2.4 Laskujen tekeminen
+### 3. Laskujen tekeminen
+
 Laskutustyökalu löytyy Työkaluista kohdasta Työkaluliitännäiset. Työkalu avautuu suoraan linkkiä klikkaamalla.
 
 ![](/assets/files/docs/Ohjeet/laskutustyokalu17.png)
@@ -146,12 +147,12 @@ Ennen PDF:n tulostamista pääsee esikatselu-näkymään, missä näkee sivun as
 
 Lasku tallennetaan asiakkaan ilmoituksiin, jolloin siitä jää jälki järjestelmään. Finvoice-sanomat lähetetään eteenpäin ajastetusti, joten korjauksia voidaan tehdä ennen lähetystä.
 
-### Laskutettujen palautus
+### 4. Laskutettujen palautus
 
 Kun asiakkaan kaikki laskutetut niteet palautetaan, poistuu asiakkaalta rajoite. Jos osaa laskutetuista niteistä ei palauteta, jää rajoite paikalleen. Niteille jää laskutettu-tila ja asiakkaan tietoihin tieto (viesti), että hänelle on lähettetty lasku. Nämä tiedot pitää poistaa manuaalisesti.
 
 
-## Kehittäjien ohjeet
+## 5. Kehittäjien ohjeet
 * Asetustiedosto luodaan etc:n alle nimellä finvoice-config.yaml:
   * laskutusryhmännimi ja sen alle _kaikki_ siihen kuuluvat kirjastopisteet
   * host, käyttäjänimi, salasana ja hakemistopolku, johon laskut palvelutarjoajan päässä lähetetään
@@ -166,36 +167,3 @@ Kun asiakkaan kaikki laskutetut niteet palautetaan, poistuu asiakkaalta rajoite.
   * jokaisella laskutusryhmällä tulee olla oma ajo!
   * ajo kyllä valittaa, jos asetuksissa tms. on jotain pielessä, yleensä laskupohja (ODUECLAIM) ei ole Finvoice3.0 skeeman mukainen (Finvoice3.0.xsd) tai sitten finvoice-config.yaml:issa on sisennykset väärin
   * ajo valittaa melko usein (testeillä) puuttuvasta ssnkey-arvosta (Use of uninitialized value $ssnkey in substitution (s///)), ei ole vaarallista, laskut menee silti läpi (korjataan jossain vaiheessa)
-
-## Viestipohjissa käytettävät tägit
-
-Laskutuspohjissa voi käyttää seuraavia tägejä.
-
-Laskun numero: `<<invoicenumber>>`<br>
-Tilinumero: `<<accountnumber>>`<br>
-BIC: `<<biccode>>`<br>
-Laskun eräpäivä: `<<invoice_duedate>>`<br>
-Laskun eräpäivä (Finvoice muoto): `<<finvoice_duedate>>`<br>
-Viitenumero: `<<referencenumber>>`<br>
-Lainaajan nimi: `<<issueborname>>`<br>
-Lainaajan kirjastokortti: `<<issueborbarcode>>`<br>
-Maksettava yhteensä: `<<totalfines>>`<br>
-Y-tunnus: `<<businessid>>`<br>
-Laskuttajan nimi: `<<grouplibrary>>`<br>
-Laskuttajan osoite: `<<groupaddress>>`<br>
-Laskuttajan postinumero: `<<groupzipcode>>`<br>
-Laskuttajan postitoimipaikka: `<<groupcity>>`<br>
-Laskuttajan puhelinnumero: `<<groupphone>>`<br>
-Viimeiseksi lainatun niteen lainapäivä: `<<lastitemissuedate>>`<br>
-Viimeiseksi lainatun niteen eräpäivä: `<<lastitemduedate>>`<br>
-
-* Teostiedot pitää "ympäröidä" `<item>` ja `</item>` tägeillä, jotta teostiedot tulostuvat laskulle.
-
-`<item>`<br>
-`Eräpäivä: <<date_due>>`<br>
-`Teos: <<biblio.title>> <<items.enumchron>> / <<biblio.author>>`<br>
-`Aineistotyyppi: <<biblioitems.itemtype>>`<br>
-`Viivakoodi: <<items.barcode>>`<br>
-`Luokka: <<items.itemcallnumber>>`<br>
-`Korvaushinta: <<items.replacementprice>> €`<br>
-`</item>`<br>
