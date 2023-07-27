@@ -21,7 +21,7 @@ Laskuja varten täytyy lisätä ilmoituspohja, ODUECLAIM, joihin sisältö laite
 * PDF-tulostusta käytettäessä käytetään ODUECLAIM-viestipohjaa ja viestin sisältö laitetaan pdf-pohjaan/osioon. Muista tehdä tarvittaessa kaikki kieliversiot. 
 * E-kirjeenä lähtevien laskujen sisältö laitetaan ODUECLAIM-viestipohjaan *Tuloste*-pohjaan/osioon. Pohjaan laitetaan vain varsinainen viestin sisältö, ei lähettäjän tai vastaanottajan yhteystietoja. Viestin aihe -kentästä otetaan kirjeen "otsikko", joka tulostuu oikeaan yläreunaan. Muista tehdä tarvittaessa kaikki kieliversiot. Jos kieliversioita ei ole määritetty, käytetään Oletus-kielen tietoja.
 
-#### 2.1.2 Viestipohjissa käytettävät tägit kootusti
+#### 2.1.1 Viestipohjissa käytettävät tägit kootusti
 
 Laskutuspohjissa voi käyttää seuraavia tägejä.
 
@@ -58,44 +58,71 @@ Korvaushinta: <<items.replacementprice>> €
 </item>
 ```
 
-### 2.3 Määritys myöhästymisilmoituksiin
+### 2.2 Määritys myöhästymisilmoituksiin
 
 Myöhästymisilmoituksiin tulee määritellä sarake laskuille. Tästä asetuksesta käytetään vain viivettä, jolla haetaan laskutettava materiaali. Jos kaikilla kirjastoilla on sama viive, voi tehdä vain oletussäännön. Viestipohjakin pitää valita, koska ilman sitä tallennus ei onnistu.
 
 ![](/assets/files/docs/Ohjeet/laskutustyokalu2.png)
 
-* Laskutustyökalu löytyy työkaluliitännäisistä.
-* Työkalun asetuksissa voidaan säätää laskuja yleisellä ja laskutusryhmä kohtaisesti.
-* Yleisissä asetuksissa voi määrittää seuraavia asioita:
-  * _Laskuttava kirjasto:_ toimiiko laskuttavana kirjastona lainaava kirjasto vai niteen omistava kirjasto.
-  * _Näytä lainat eräpäivästä x kuukautta taaksepäin:_ oletusasetus, kuinka vanhoja lainoja näytetään laskutustyökalussa.
-  * _Jätä laskuttamatta lainat, jotka ovat yli x vuotta vanhat:_ oletusasetus, kuinka vanhoja laskuttamattomia lainoja näytetään laskutustyökalussa.
-  * _Laskutetun niteen "ei lainata"-tila:_ määritä tähän laskutettavalle aineistolle asetettavan notforloan-tilan arvo. Se on aika yleisesti arvo 6.
-  * _Sallitut käyttäjät (borrowernumberit pilkulla erotettuna):_ kirjoita tähän niiden käyttäjien borrowernumberit, joilla on oikeus päästä laskutustyökaluun. Pääsy kannattaa sallia vain oikeasti laskutusta tekeville.
-* Ryhmäasetuksiin tulee näkyviin jokainen määritelty laskutusryhmä ja näkyvät asetukset ovat säädettävissä laskutusryhmäkohtaisesti.
-  * laskutusryhmät määritetään liitännäisessä
-  * lisää kirjastot ryhmään alasvetovalikosta
-* valitse ryhmän laskutustapa: Finvoice, E-lasku tai PDF-lasku
-  * _Finvoice_ muodostaa laskuista finvoice-muotoisen xml-tiedoston, joka voidaan viedä kunnan laskutusjärjestelmään ja varsinaiset laksut lähetetään sieltä sitten asiakkalle.
-  * _E-lasku_ muodostaa asiakkaille e-kirjeenä lähetettävän laskun. Tämä vaatii, että kimpassa on käytössä e-kirjeiden lähetyspalvelu.
-  * _PDF-lasku_ muodostaa pdf-tiedoston/tiedostot, jotka laskuttaja voi itse tulostaa ja lähettää asiakkaille.
+### 2.3 Työkalun määrittäminen
 
-* Laskutusryhmän yhteystietoihin voi lisätä tarpeelliset tiedot.
-  * **HUOM!** Tilinumero- ja BIC-tunnus-kentät ovat pakollisia kaikissa laskutusmuodoissa.
+Laskutustyökalu löytyy Työkalut -> Työkaluliitännäiset.
 
-* Viitenumerot voivat olla kiinteitä tai juoksevia, kiinteän voi lisätä suoraan ODUECLAIM-pohjaan. Kunnan laskuttajilta tulee saada tiedot viitenumeroiden tekemiseen. 
-  * **Juoksevaa viitenumeroa varten tarvitaan kehittäjän apua, plugin_data-tauluun pitää lisätä laskutusryhmälle siemenluku mistä viitenumero lasketaan. Siemennumero tulee lisätä OverdueTool-plugille ja plugin_key-kentän arvo pitää alkaa "REFNO_".**
+![](/assets/files/docs/Ohjeet/laskutustyokalu3.png)
 
-        `INSERT INTO plugin_data (plugin_class, plugin_key, plugin_value) values ("Koha::Plugin::Fi::KohaSuomi::OverdueTool", "REFNO_<laskutusryhmän nimi>", "<siemenluku>");`
+Työkalun asetuksissa (Toiminnot -> Määrittely) voidaan säätää laskuja yleisellä ja laskutusryhmä kohtaisesti.
+![](/assets/files/docs/Ohjeet/laskutustyokalu4.png)
 
-* Rajoitus voidaan asetettaa joko vain huollettavalle tai halutessa myös huoltajalle.
-  * Huomioi, että huoltajalle lisätty rajoite ei poistu automaattisesti, kun laskutetut aineistot palautetaan. Laskutettavalta asiakkaalta rajoite poistuu automaattisesti.
-* Niteen hinnan voi lisätä asiakkaan maksuihin, mutta kannattaa huomioida, että jos käytössä on verkkokirjastossa verkkomaksumahdollisuus, asiakas voi vahingossa maksaa samat korvaushinnat sekä verkkomaksuna, että laskulla.
-* Laskutettavista niteistä syntyneet myöhästymismaksut voidaan myös lisätä laskulle. Tässäkin kannattaa ottaa huomioon, että jos kimpalla on verkkokirjastossa käytössä verkkomaksutoiminto, voi asiakas maksaa myöhästymismaksut vahingossa kahteen kertaan.
-* _Laskutuslisä_ - kenttään syötetään laskutuslisä, jos sellainen halutaan lisätä laskutusryhmän laskuihin.
-* _Viesti asiakkaalle_ -kenttään voit määrittää, minkälainen viesti laitetaan laskutetun asiakkaan (aikuisasiakas tai huoltaja) tietoihin. (Samanlainen viesti, mikä tulee Lisää viesti -toiminnolla)
-* _Viesti huollettavalle tai virkaholhoojalle_ -kenttään voit määrittää huollettavalle tai virkaholhoojalle lisättävän viestin.
-* _Muuta takaajakäsittely (asiakastyypit pilkulla eroteltuna)_ -kohdassa voi määrittää ne asiakastyypit, joilla on ns. virkaholhoojia. Jos tähän laitetaan asiakastyyppi, virkaholhoojan tiedot tallennetaan finvoice-sanomassa eriin kohtaan kuin se tapahtuisi "normaalissa" takaajakäsittelyssä. Tämä mahdollistaa laskutusjärjestelmissä virkaholhoojan tietojen viennin eri kenttiin kuin normaalitakaajan.
+Yleisissä asetuksissa voi määrittää seuraavia asioita:
+* **Laskuttava kirjasto**: toimiiko laskuttavana kirjastona lainaava kirjasto vai niteen omistava kirjasto.
+* **Näytä lainat eräpäivästä x kuukautta taaksepäin**: oletusasetus, kuinka vanhoja lainoja näytetään laskutustyökalussa.
+* **Jätä laskuttamatta lainat, jotka ovat yli x vuotta vanhat**: oletusasetus, kuinka vanhoja laskuttamattomia lainoja näytetään laskutustyökalussa.
+* **Laskutetun niteen "ei lainata"-tila**: määritä tähän laskutettavalle aineistolle asetettavan notforloan-tilan arvo. Se on aika yleisesti arvo 6.
+* **Sallitut käyttäjät (borrowernumberit pilkulla erotettuna)**: kirjoita tähän niiden käyttäjien borrowernumberit, joilla on oikeus päästä laskutustyökaluun. Pääsy kannattaa sallia vain oikeasti laskutusta tekeville.
+
+**Ryhmäasetuksiin** tulee näkyviin jokainen määritelty laskutusryhmä ja näkyvät asetukset ovat säädettävissä laskutusryhmäkohtaisesti.
+
+**Laskutusryhmät** määritetään liitännäisessä
+  ![](/assets/files/docs/Ohjeet/laskutustyokalu5.png)
+
+Lisää **kirjastot** ryhmään alasvetovalikosta
+  ![](/assets/files/docs/Ohjeet/laskutustyokalu6.png)
+
+Valitse ryhmän **laskutustapa**: Finvoice, E-lasku tai PDF-lasku
+  ![](/assets/files/docs/Ohjeet/laskutustyokalu7.png)
+* **Finvoice** muodostaa laskuista finvoice-muotoisen xml-tiedoston, joka voidaan viedä kunnan laskutusjärjestelmään ja varsinaiset laksut lähetetään sieltä sitten asiakkalle.
+* **E-lasku** muodostaa asiakkaille e-kirjeenä lähetettävän laskun. Tämä vaatii, että kimpassa on käytössä e-kirjeiden lähetyspalvelu.
+* **PDF-lasku** muodostaa pdf-tiedoston/tiedostot, jotka laskuttaja voi itse tulostaa ja lähettää asiakkaille.
+
+**Laskutusryhmän yhteystietoihin** voi lisätä tarpeelliset tiedot. HUOM! Tilinumero- ja BIC-tunnus-kentät ovat pakollisia kaikissa laskutusmuodoissa.
+![](/assets/files/docs/Ohjeet/laskutustyokalu8.png)
+
+**Viitenumerot** voivat olla kiinteitä tai juoksevia, kiinteän voi lisätä suoraan ODUECLAIM-pohjaan. Kunnan laskuttajilta tulee saada tiedot viitenumeroiden tekemiseen. *
+* Juoksevaa viitenumeroa varten tarvitaan kehittäjän apua, plugin_data-tauluun pitää lisätä laskutusryhmälle siemenluku mistä viitenumero lasketaan. Siemennumero tulee lisätä OverdueTool-plugille ja plugin_key-kentän arvo pitää alkaa "REFNO_"
+* ```INSERT INTO plugin_data (plugin_class, plugin_key, plugin_value) values ("Koha::Plugin::Fi::KohaSuomi::OverdueTool", "REFNO_<laskutusryhmän nimi>", "<siemenluku>");```
+![](/assets/files/docs/Ohjeet/laskutustyokalu9.png)
+
+**Rajoitus** voidaan asetettaa joko vain huollettavalle tai halutessa myös huoltajalle.
+* Huomioi, että huoltajalle lisätty rajoite ei poistu automaattisesti, kun laskutetut aineistot palautetaan. Laskutettavalta asiakkaalta rajoite poistuu automaattisesti.
+![](/assets/files/docs/Ohjeet/laskutustyokalu10.png)
+
+**Niteen hinnan** voi lisätä asiakkaan maksuihin, mutta kannattaa huomioida, että jos käytössä on verkkokirjastossa verkkomaksumahdollisuus, asiakas voi vahingossa maksaa samat korvaushinnat sekä verkkomaksuna, että laskulla.
+![](/assets/files/docs/Ohjeet/laskutustyokalu11.png)
+
+Laskutettavista niteistä syntyneet **myöhästymismaksut** voidaan myös lisätä laskulle. Tässäkin kannattaa ottaa huomioon, että jos kimpalla on verkkokirjastossa käytössä verkkomaksutoiminto, voi asiakas maksaa myöhästymismaksut vahingossa kahteen kertaan.
+![](/assets/files/docs/Ohjeet/laskutustyokalu12.png)
+
+Jos laskutusryhmän laskuihin halutaan lisätä **Laskutuslisä**, syötä summa siihen tarkoitettuun kenttään.
+![](/assets/files/docs/Ohjeet/laskutustyokalu13.png)
+
+**Viesti asiakkaalle** -kenttään voit määrittää, minkälainen viesti laitetaan laskutetun asiakkaan (aikuisasiakas tai huoltaja) tietoihin. (Samanlainen viesti, mikä tulee Lisää viesti -toiminnolla)
+![](/assets/files/docs/Ohjeet/laskutustyokalu14.png)
+
+**Viesti huollettavalle tai virkaholhoojalle** -kenttään voit määrittää huollettavalle tai virkaholhoojalle lisättävän viestin.
+![](/assets/files/docs/Ohjeet/laskutustyokalu15.png)
+
+**Muuta takaajakäsittely (asiakastyypit pilkulla eroteltuna)** -kohdassa voi määrittää ne asiakastyypit, joilla on ns. virkaholhoojia. Jos tähän laitetaan asiakastyyppi, virkaholhoojan tiedot tallennetaan finvoice-sanomassa eriin kohtaan kuin se tapahtuisi "normaalissa" takaajakäsittelyssä. Tämä mahdollistaa laskutusjärjestelmissä virkaholhoojan tietojen viennin eri kenttiin kuin normaalitakaajan.
+![](/assets/files/docs/Ohjeet/laskutustyokalu16.png)
 
 ### Laskujen tekeminen
 
