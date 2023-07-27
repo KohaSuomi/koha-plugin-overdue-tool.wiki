@@ -11,8 +11,8 @@ Käyttöönotto vaatii muutamien asetusten lisäämistä.
 
 Laskuja varten täytyy lisätä ilmoituspohja, ODUECLAIM, joihin sisältö laitetaan *finvoice-*, *print-*, tai *pdf*-viestityypin pohjalle (muita tyyppejä on mm. Sähköposti, Tekstiviesti). finvoice-pohjaan määritellään Finvoice-sanoman sisältö ja pdf-pohjaan PDF-lasku HTML-muodossa. E-kirjeitä varten tehdään viestipohja ODUECLAIM-viestipohjaan print-pohjaan. ODUECLAIM-pohjaa muokkaamalla voidaan laskea osoitetietoja oikeaan kohtaan, tämä vaatii hieman html/css-tuntemusta.
 
-![](/assets/files/docs/Ohjeet/laskutustyokalu1.png)
 
+![laskutustyokalu1](https://github.com/KohaSuomi/koha-plugin-overdue-tool/assets/33121325/b82ff2fc-7183-4794-95c2-05136e562a58)
 
 
 [Esimerkit viestipohjista GitHubissa](https://github.com/KohaSuomi/koha-plugin-overdue-tool/tree/21.11/Koha/Plugin/Fi/KohaSuomi/OverdueTool/examples).
@@ -62,16 +62,18 @@ Korvaushinta: <<items.replacementprice>> €
 
 Myöhästymisilmoituksiin tulee määritellä sarake laskuille. Tästä asetuksesta käytetään vain viivettä, jolla haetaan laskutettava materiaali. Jos kaikilla kirjastoilla on sama viive, voi tehdä vain oletussäännön. Viestipohjakin pitää valita, koska ilman sitä tallennus ei onnistu.
 
-![](/assets/files/docs/Ohjeet/laskutustyokalu2.png)
+![laskutustyokalu2](https://github.com/KohaSuomi/koha-plugin-overdue-tool/assets/33121325/bd8d48b6-5d22-4de4-965b-571c9698b4f4)
 
 ### 1.4 Työkalun määrittäminen
 
 Laskutustyökalu löytyy Työkalut -> Työkaluliitännäiset.
 
-![](/assets/files/docs/Ohjeet/laskutustyokalu3.png)
+![laskutustyokalu3](https://github.com/KohaSuomi/koha-plugin-overdue-tool/assets/33121325/b2f2c2cc-f3cf-473e-aefe-d9022db9f1ab)
+
 
 Työkalun asetuksissa (Toiminnot -> Määrittely) voidaan säätää laskuja yleisellä ja laskutusryhmä kohtaisesti.
-![](/assets/files/docs/Ohjeet/laskutustyokalu4.png)
+
+![laskutustyokalu4](https://github.com/KohaSuomi/koha-plugin-overdue-tool/assets/33121325/653202e5-0982-46d9-8b36-deda0d760c66)
 
 Yleisissä asetuksissa voi määrittää seuraavia asioita:
 * **Laskuttava kirjasto**: toimiiko laskuttavana kirjastona lainaava kirjasto vai niteen omistava kirjasto.
@@ -83,56 +85,57 @@ Yleisissä asetuksissa voi määrittää seuraavia asioita:
 **Ryhmäasetuksiin** tulee näkyviin jokainen määritelty laskutusryhmä ja näkyvät asetukset ovat säädettävissä laskutusryhmäkohtaisesti.
 
 **Laskutusryhmät** määritetään liitännäisessä
-  ![](/assets/files/docs/Ohjeet/laskutustyokalu5.png)
+![laskutustyokalu5](https://github.com/KohaSuomi/koha-plugin-overdue-tool/assets/33121325/bcb6c8bb-5425-4ce4-951e-1dcc00e7cba4)
 
 Lisää **kirjastot** ryhmään alasvetovalikosta
-  ![](/assets/files/docs/Ohjeet/laskutustyokalu6.png)
+![laskutustyokalu6](https://github.com/KohaSuomi/koha-plugin-overdue-tool/assets/33121325/7f44c9ac-9cfe-44e8-a738-d219fa3be64a)
 
 Valitse ryhmän **laskutustapa**: Finvoice, E-lasku tai PDF-lasku
-  ![](/assets/files/docs/Ohjeet/laskutustyokalu7.png)
+![laskutustyokalu7](https://github.com/KohaSuomi/koha-plugin-overdue-tool/assets/33121325/0f5bfa23-4261-4899-bae8-e897bb289ad6)
+
 * **Finvoice** muodostaa laskuista finvoice-muotoisen xml-tiedoston, joka voidaan viedä kunnan laskutusjärjestelmään ja varsinaiset laksut lähetetään sieltä sitten asiakkalle.
 * **E-lasku** muodostaa asiakkaille e-kirjeenä lähetettävän laskun. Tämä vaatii, että kimpassa on käytössä e-kirjeiden lähetyspalvelu.
 * **PDF-lasku** muodostaa pdf-tiedoston/tiedostot, jotka laskuttaja voi itse tulostaa ja lähettää asiakkaille.
 
 **Laskutusryhmän yhteystietoihin** voi lisätä tarpeelliset tiedot. HUOM! Tilinumero- ja BIC-tunnus-kentät ovat pakollisia kaikissa laskutusmuodoissa.
-![](/assets/files/docs/Ohjeet/laskutustyokalu8.png)
+![laskutustyokalu8](https://github.com/KohaSuomi/koha-plugin-overdue-tool/assets/33121325/68b23a09-9cc0-4c9e-be5b-8ffa6bfbc510)
 
 **Viitenumerot** voivat olla kiinteitä tai juoksevia, kiinteän voi lisätä suoraan ODUECLAIM-pohjaan. Kunnan laskuttajilta tulee saada tiedot viitenumeroiden tekemiseen. *
 * Juoksevaa viitenumeroa varten tarvitaan kehittäjän apua, plugin_data-tauluun pitää lisätä laskutusryhmälle siemenluku mistä viitenumero lasketaan. Siemennumero tulee lisätä OverdueTool-plugille ja plugin_key-kentän arvo pitää alkaa "REFNO_"
 * ```INSERT INTO plugin_data (plugin_class, plugin_key, plugin_value) values ("Koha::Plugin::Fi::KohaSuomi::OverdueTool", "REFNO_<laskutusryhmän nimi>", "<siemenluku>");```
-![](/assets/files/docs/Ohjeet/laskutustyokalu9.png)
+![laskutustyokalu9](https://github.com/KohaSuomi/koha-plugin-overdue-tool/assets/33121325/bbc16920-c072-44e5-86c6-a703b4da3fef)
 
 **Rajoitus** voidaan asetettaa joko vain huollettavalle tai halutessa myös huoltajalle.
 * Huomioi, että huoltajalle lisätty rajoite ei poistu automaattisesti, kun laskutetut aineistot palautetaan. Laskutettavalta asiakkaalta rajoite poistuu automaattisesti.
-![](/assets/files/docs/Ohjeet/laskutustyokalu10.png)
+![laskutustyokalu10](https://github.com/KohaSuomi/koha-plugin-overdue-tool/assets/33121325/577687e7-9b2a-4384-96f4-1857c57cadf9)
 
 **Niteen hinnan** voi lisätä asiakkaan maksuihin, mutta kannattaa huomioida, että jos käytössä on verkkokirjastossa verkkomaksumahdollisuus, asiakas voi vahingossa maksaa samat korvaushinnat sekä verkkomaksuna, että laskulla.
-![](/assets/files/docs/Ohjeet/laskutustyokalu11.png)
+![laskutustyokalu11](https://github.com/KohaSuomi/koha-plugin-overdue-tool/assets/33121325/abea8683-6cf2-456b-bcc2-77149fef785e)
 
 Laskutettavista niteistä syntyneet **myöhästymismaksut** voidaan myös lisätä laskulle. Tässäkin kannattaa ottaa huomioon, että jos kimpalla on verkkokirjastossa käytössä verkkomaksutoiminto, voi asiakas maksaa myöhästymismaksut vahingossa kahteen kertaan.
-![](/assets/files/docs/Ohjeet/laskutustyokalu12.png)
+![laskutustyokalu12](https://github.com/KohaSuomi/koha-plugin-overdue-tool/assets/33121325/5ccfda24-436f-4ac0-97e9-c6ae8bb39a98)
 
 Jos laskutusryhmän laskuihin halutaan lisätä **Laskutuslisä**, syötä summa siihen tarkoitettuun kenttään.
-![](/assets/files/docs/Ohjeet/laskutustyokalu13.png)
+![laskutustyokalu13](https://github.com/KohaSuomi/koha-plugin-overdue-tool/assets/33121325/5cdbc3dd-c99b-46a2-b185-115aa98a5f53)
 
 **Viesti asiakkaalle** -kenttään voit määrittää, minkälainen viesti laitetaan laskutetun asiakkaan (aikuisasiakas tai huoltaja) tietoihin. (Samanlainen viesti, mikä tulee Lisää viesti -toiminnolla)
-![](/assets/files/docs/Ohjeet/laskutustyokalu14.png)
+![laskutustyokalu14](https://github.com/KohaSuomi/koha-plugin-overdue-tool/assets/33121325/bb13f3ea-ac63-45a2-84a2-91375066285a)
 
 **Viesti huollettavalle tai virkaholhoojalle** -kenttään voit määrittää huollettavalle tai virkaholhoojalle lisättävän viestin.
-![](/assets/files/docs/Ohjeet/laskutustyokalu15.png)
+![laskutustyokalu15](https://github.com/KohaSuomi/koha-plugin-overdue-tool/assets/33121325/e902e32c-1dbb-4fee-81c4-e6fba60ff699)
 
 **Muuta takaajakäsittely (asiakastyypit pilkulla eroteltuna)** -kohdassa voi määrittää ne asiakastyypit, joilla on ns. virkaholhoojia. Jos tähän laitetaan asiakastyyppi, virkaholhoojan tiedot tallennetaan finvoice-sanomassa eriin kohtaan kuin se tapahtuisi "normaalissa" takaajakäsittelyssä. Tämä mahdollistaa laskutusjärjestelmissä virkaholhoojan tietojen viennin eri kenttiin kuin normaalitakaajan.
-![](/assets/files/docs/Ohjeet/laskutustyokalu16.png)
+![laskutustyokalu16](https://github.com/KohaSuomi/koha-plugin-overdue-tool/assets/33121325/a28760d0-1659-456b-8117-ac56d603c90b)
 
 ### 1.5 Laskujen tekeminen
 
 Laskutustyökalu löytyy Työkaluista kohdasta Työkaluliitännäiset. Työkalu avautuu suoraan linkkiä klikkaamalla.
 
-![](/assets/files/docs/Ohjeet/laskutustyokalu17.png)
+![laskutustyokalu17](https://github.com/KohaSuomi/koha-plugin-overdue-tool/assets/33121325/3c4510fc-b962-4e72-85a8-76163ee707f7)
 
 Työkalu listaa asiakkaat, joilla on laskutettavia lainoja.
 
-![](/assets/files/docs/Ohjeet/laskutustyokalu18.png)
+![laskutustyokalu18](https://github.com/KohaSuomi/koha-plugin-overdue-tool/assets/33121325/1f7f9092-87c3-4e87-9017-01b2cad01b7c)
 
 * Laskutettava aineisto haetaan aikaväliltä. Sivulle tultaessa aikaväli muodostuu automaattisesti myöhästymisilmoituksissa olevan viiveen ja työkalun asetuksissa olevan "Näytä lainat eräpäivästä n kuukautta taaksepäin"-asetuksen mukaan. Aikaväliä voi muuttaa tarvittaessa.
 * Laskutettava aineisto näkyy kunkin asiakkaan alla, tiedot saa auki asiakkaan tiedoissa olevasta nuolesta.
@@ -143,7 +146,7 @@ Työkalu listaa asiakkaat, joilla on laskutettavia lainoja.
 
 
 Ennen PDF:n tulostamista pääsee esikatselu-näkymään, missä näkee sivun asettelun.
-![](/assets/files/docs/Ohjeet/laskutustyokalu19.png)
+![laskutustyokalu19](https://github.com/KohaSuomi/koha-plugin-overdue-tool/assets/33121325/4f4c2b9e-2929-4a9b-892b-43102e14eac7)
 
 Lasku tallennetaan asiakkaan ilmoituksiin, jolloin siitä jää jälki järjestelmään. Finvoice-sanomat lähetetään eteenpäin ajastetusti, joten korjauksia voidaan tehdä ennen lähetystä.
 
