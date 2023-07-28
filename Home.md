@@ -154,6 +154,8 @@ Lasku tallennetaan asiakkaan ilmoituksiin, jolloin siitä jää jälki järjeste
 
 Kun asiakkaan kaikki laskutetut niteet palautetaan, poistuu asiakkaalta rajoite. Jos osaa laskutetuista niteistä ei palauteta, jää rajoite paikalleen. Niteille jää laskutettu-tila ja asiakkaan tietoihin tieto (viesti), että hänelle on lähettetty lasku. Nämä tiedot pitää poistaa manuaalisesti.
 
+Palautettuja laskutettuja niteitä pystyy seuraamaan Tallennetulla raportilla [Palautetut laskutetut niteet](https://koha-suomi.fi/dokumentaatio/raporttikirjasto/#palautetut-laskutetut-niteet). Raportin toiminta perustuu siihen, että niteellä on laskutettu-merkintä eikä se ole lainassa.
+
 
 ## 2. Kehittäjien ohjeet
 * Asetustiedosto luodaan etc:n alle nimellä finvoice-config.yaml:
