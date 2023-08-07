@@ -155,20 +155,3 @@ Lasku tallennetaan asiakkaan ilmoituksiin, jolloin siitä jää jälki järjeste
 Kun asiakkaan kaikki laskutetut niteet palautetaan, poistuu asiakkaalta rajoite. Jos osaa laskutetuista niteistä ei palauteta, jää rajoite paikalleen. Niteille jää laskutettu-tila ja asiakkaan tietoihin tieto (viesti), että hänelle on lähettetty lasku. Nämä tiedot pitää poistaa manuaalisesti.
 
 Palautettuja laskutettuja niteitä pystyy seuraamaan Tallennetulla raportilla [Palautetut laskutetut niteet](https://koha-suomi.fi/dokumentaatio/raporttikirjasto/#palautetut-laskutetut-niteet). Raportin toiminta perustuu siihen, että niteellä on laskutettu-merkintä eikä se ole lainassa.
-
-
-## 2. Kehittäjien ohjeet
-* Asetustiedosto luodaan etc:n alle nimellä finvoice-config.yaml:
-  * laskutusryhmännimi ja sen alle _kaikki_ siihen kuuluvat kirjastopisteet
-  * host, käyttäjänimi, salasana ja hakemistopolku, johon laskut palvelutarjoajan päässä lähetetään
-  * TAI julkinen avain ssh:n alle (tarkka polku principiossa)
-
-* Laskut muodostuvat kantaan message_queue-tauluun
-  * löytyvät hakemalla message_transport_type = "finvoice"
-  
-* Laskut lähetetään eteenpäin ajamalla run_finvoice.pl, esimerkki ajo OUTI:ssa:
-    
-`cronjobs/run_finvoice.pl /var/spool/koha/finvoice/ -p /etc/koha/finvoice-config.yaml -c LASKUOU -v --noescape --xsd /var/lib/koha/plugins/Koha/Plugin/Fi/KohaSuomi/OverdueTool/finvoice/Finvoice3.0.xsd --pretty`
-  * jokaisella laskutusryhmällä tulee olla oma ajo!
-  * ajo kyllä valittaa, jos asetuksissa tms. on jotain pielessä, yleensä laskupohja (ODUECLAIM) ei ole Finvoice3.0 skeeman mukainen (Finvoice3.0.xsd) tai sitten finvoice-config.yaml:issa on sisennykset väärin
-  * ajo valittaa melko usein (testeillä) puuttuvasta ssnkey-arvosta (Use of uninitialized value $ssnkey in substitution (s///)), ei ole vaarallista, laskut menee silti läpi (korjataan jossain vaiheessa)
