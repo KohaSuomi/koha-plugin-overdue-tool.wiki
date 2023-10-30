@@ -70,6 +70,9 @@ Luokka: <<items.itemcallnumber>>
 Korvaushinta: <<items.replacementprice>> €
 </item>
 ```
+Henkilötunnus tulee tiedostossa <BuyerPartyIdentifier></BuyerPartyIdentifier> -tägin sisään automaattisesti. Testatessa tämän tägin sisään voi kirjoittaa viestipohjaan tekohetun.
+
+Esim. <BuyerPartyIdentifier>111111-111C</BuyerPartyIdentifier>
 
 ### 1.4 Määritys myöhästymisilmoituksiin
 
