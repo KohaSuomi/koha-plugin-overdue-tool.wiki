@@ -125,12 +125,6 @@ Valitse ryhmän **laskutustapa**: Finvoice, E-lasku tai PDF-lasku
 * Huomioi, että huoltajalle lisätty rajoite ei poistu automaattisesti, kun laskutetut aineistot palautetaan. Laskutettavalta asiakkaalta rajoite poistuu automaattisesti.
 ![laskutustyokalu10](https://github.com/KohaSuomi/koha-plugin-overdue-tool/assets/33121325/577687e7-9b2a-4384-96f4-1857c57cadf9)
 
-**Niteen hinnan** voi lisätä asiakkaan maksuihin, mutta kannattaa huomioida, että jos käytössä on verkkokirjastossa verkkomaksumahdollisuus, asiakas voi vahingossa maksaa samat korvaushinnat sekä verkkomaksuna, että laskulla.
-![laskutustyokalu11](https://github.com/KohaSuomi/koha-plugin-overdue-tool/assets/33121325/abea8683-6cf2-456b-bcc2-77149fef785e)
-
-Laskutettavista niteistä syntyneet **myöhästymismaksut** voidaan myös lisätä laskulle. Tässäkin kannattaa ottaa huomioon, että jos kimpalla on verkkokirjastossa käytössä verkkomaksutoiminto, voi asiakas maksaa myöhästymismaksut vahingossa kahteen kertaan.
-![laskutustyokalu12](https://github.com/KohaSuomi/koha-plugin-overdue-tool/assets/33121325/5ccfda24-436f-4ac0-97e9-c6ae8bb39a98)
-
 Jos laskutusryhmän laskuihin halutaan lisätä **Laskutuslisä**, syötä summa siihen tarkoitettuun kenttään.
 ![laskutustyokalu13](https://github.com/KohaSuomi/koha-plugin-overdue-tool/assets/33121325/5cdbc3dd-c99b-46a2-b185-115aa98a5f53)
 
