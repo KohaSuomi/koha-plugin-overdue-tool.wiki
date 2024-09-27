@@ -100,7 +100,7 @@ Yleisissä asetuksissa voi määrittää seuraavia asioita:
 
 **Ryhmäasetuksiin** tulee näkyviin jokainen määritelty laskutusryhmä ja näkyvät asetukset ovat säädettävissä laskutusryhmäkohtaisesti.
 
-**Laskutusryhmät** määritetään liitännäisessä
+**Laskutusryhmät** määritetään liitännäisessä. Kirjoita _Uusi ryhmä_ -kenttään ryhmän nimi. Huomioi, että *ryhmän nimessä ei saa olla välilyöntejä*. Nimi voi esim. olla muodossa LASKUOU, jossa OU vastaa kunnan nimeä.
 ![laskutustyokalu5](https://github.com/KohaSuomi/koha-plugin-overdue-tool/assets/33121325/bcb6c8bb-5425-4ce4-951e-1dcc00e7cba4)
 
 Lisää **kirjastot** ryhmään alasvetovalikosta
