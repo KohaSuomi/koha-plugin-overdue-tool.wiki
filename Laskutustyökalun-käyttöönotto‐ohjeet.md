@@ -106,7 +106,10 @@ Yleisissä asetuksissa voi määrittää seuraavia asioita:
 Lisää **kirjastot** ryhmään alasvetovalikosta
 ![laskutustyokalu6](https://github.com/KohaSuomi/koha-plugin-overdue-tool/assets/33121325/7f44c9ac-9cfe-44e8-a738-d219fa3be64a)
 
+**HUOM! Jos lisäät jo olevassa olevaan laskutusryhmään uuden kirjaston, ilmoita siitä kehittäjille, jotka lisäävät saman kirjaston myös finvoice-config.yaml -tiedostoon palvelimella.**
+
 Valitse ryhmän **laskutustapa**: Finvoice, E-lasku tai PDF-lasku
+
 ![laskutustyokalu7](https://github.com/KohaSuomi/koha-plugin-overdue-tool/assets/33121325/0f5bfa23-4261-4899-bae8-e897bb289ad6)
 
 * **Finvoice** muodostaa laskuista finvoice-muotoisen xml-tiedoston, joka voidaan viedä kunnan laskutusjärjestelmään ja varsinaiset laksut lähetetään sieltä sitten asiakkalle.
